@@ -1,5 +1,13 @@
 {
   "format": "projectmx",
   "version": 1,
-  "organization": "ParadoX Software"
+  "organization": "ParadoX Software",
+  "deployments": [
+    {
+      "id": "291c50fa22734b0ba0044723871c6210",
+      "name": "Symbolic Link Creator",
+      "url": "https://apps.microsoft.com/detail/9NGH0K5PP17D",
+      "type": "Microsoft Store"
+    }
+  ]
 }
