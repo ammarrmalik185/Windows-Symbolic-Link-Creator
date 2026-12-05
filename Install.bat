@@ -9,21 +9,21 @@ set "BASE_DIRECTORY=%BASE_DIRECTORY:\=\\%"  :: Replace single backslashes with d
 echo Windows Registry Editor Version 5.00 > temp.reg
 echo. >> temp.reg
 echo [HKEY_CLASSES_ROOT\Directory\shell\HardLink Paste] >> temp.reg
-echo @="Paste Hardlink" >> temp.reg
+echo @="Paste symbolic link" >> temp.reg
 echo "Icon"="%BASE_DIRECTORY%\\link.ico" >> temp.reg
 echo. >> temp.reg
 echo [HKEY_CLASSES_ROOT\Directory\shell\HardLink Paste\command] >> temp.reg
 echo @="wscript.exe \"%BASE_DIRECTORY%\\RunHardLink - Paste.vbs\" \"%%V\"" >> temp.reg
 echo. >> temp.reg
 echo [HKEY_CLASSES_ROOT\Directory\Background\shell\HardLink Paste] >> temp.reg
-echo @="Paste Hardlink" >> temp.reg
+echo @="Paste symbolic link" >> temp.reg
 echo "Icon"="%BASE_DIRECTORY%\\link.ico" >> temp.reg
 echo. >> temp.reg
 echo [HKEY_CLASSES_ROOT\Directory\Background\shell\HardLink Paste\command] >> temp.reg
 echo @="wscript.exe \"%BASE_DIRECTORY%\\RunHardLink - Paste.vbs\" \"%%V\"" >> temp.reg
 echo. >> temp.reg
 echo [HKEY_CLASSES_ROOT\Directory\Background\shell\HardLink Creator] >> temp.reg
-echo @="Create a HardLink here" >> temp.reg
+echo @="Create symbolic link here" >> temp.reg
 echo "Icon"="%BASE_DIRECTORY%\\link.ico" >> temp.reg
 echo. >> temp.reg
 echo [HKEY_CLASSES_ROOT\Directory\Background\shell\HardLink Creator\command] >> temp.reg

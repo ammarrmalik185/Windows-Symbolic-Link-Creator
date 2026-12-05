@@ -1,0 +1,64 @@
+SYMBOLIC LINK CREATOR — ENGLISH (UNITED STATES) STORE LISTING
+Publisher: ParadoXSoftware
+Store ID: 9NGH0K5PP17D
+
+PRODUCT NAME
+Symbolic Link Creator
+
+SHORT DESCRIPTION
+Create symbolic links to files and folders with a simple Windows interface.
+
+DESCRIPTION
+Make your files and folders available from another location with Symbolic Link Creator.
+
+Choose an original file or folder, select where the link should appear, and customize its name. Review the destination path before creating the link. Use the File Explorer folder commands to open the app in the right location, or copy an item and choose Paste symbolic link to prefill the source.
+
+The interface follows your Windows light or dark app theme. Validation messages appear in a dedicated feedback area so you can correct a path or name without losing your inputs.
+
+Symbolic Link Creator works locally, with no account, ads, or analytics. Administrator access is requested when the app starts because Windows can require elevated permission to create symbolic links.
+
+A symbolic link points to the original item; keep the original in its location. This app creates symbolic links, not hard links.
+
+Requires a 64-bit Windows PC running Windows 10 version 2004 or later.
+
+FEATURES
+- Create symbolic links to files and folders.
+- Open the app from a folder or folder-background context menu in File Explorer.
+- Load the first copied file or folder from the clipboard.
+- Customize link names and preview the destination path.
+- Follow Windows light and dark app themes automatically.
+- See validation feedback without scrolling the form.
+- Work locally without an account, ads, or analytics.
+
+WHAT'S NEW IN THIS VERSION
+Initial release with file and folder symbolic links, File Explorer commands, clipboard support, destination previews, and automatic light/dark themes.
+
+SEARCH TERMS (ENTER AS SEPARATE TERMS)
+symbolic link
+symlink
+file tools
+folder tools
+
+SUGGESTED CATEGORY
+Utilities & tools (select the closest available category in Partner Center).
+
+SCREENSHOT CAPTIONS — IN UPLOAD ORDER
+01-folder-link-light.png
+Choose a folder, customize its link name, and preview the destination path.
+
+02-folder-link-dark.png
+The interface follows your Windows light or dark app theme.
+
+03-file-link-light.png
+Create symbolic links to individual files as well as folders.
+
+04-validation-dark.png
+Validation feedback stays in a dedicated area without scrolling the form.
+
+FIELDS STILL TO COMPLETE
+- Public support URL.
+- Public privacy-policy URL.
+- Pricing, markets, age ratings, and restricted-capability declarations.
+
+IMAGE PROVENANCE
+The four PNGs are 1366 x 900 exports of the compiled app's actual WPF interface, using demonstration inputs. They are rendered UI captures, not screenshots of an installed MSIX or the Windows desktop. No Explorer menu or successful link-creation result has been fabricated. Installed-package and Explorer-menu captures remain pending.

@@ -1,0 +1,38 @@
+﻿[
+    {
+        "ExampleInputs":  true,
+        "Theme":  "Light",
+        "Caption":  "Choose a folder, customize its link name, and preview the destination path.",
+        "Width":  1366,
+        "Provenance":  "Rendered from native Store-candidate WPF controls; not a desktop or installed-MSIX capture",
+        "Height":  900,
+        "File":  "01-folder-link-light.png"
+    },
+    {
+        "ExampleInputs":  true,
+        "Theme":  "Dark",
+        "Caption":  "The interface follows your Windows light or dark app theme.",
+        "Width":  1366,
+        "Provenance":  "Rendered from native Store-candidate WPF controls; not a desktop or installed-MSIX capture",
+        "Height":  900,
+        "File":  "02-folder-link-dark.png"
+    },
+    {
+        "ExampleInputs":  true,
+        "Theme":  "Light",
+        "Caption":  "Create symbolic links to individual files as well as folders.",
+        "Width":  1366,
+        "Provenance":  "Rendered from native Store-candidate WPF controls; not a desktop or installed-MSIX capture",
+        "Height":  900,
+        "File":  "03-file-link-light.png"
+    },
+    {
+        "ExampleInputs":  true,
+        "Theme":  "Dark",
+        "Caption":  "Validation feedback stays in a dedicated area without scrolling the form.",
+        "Width":  1366,
+        "Provenance":  "Rendered from native Store-candidate WPF controls; not a desktop or installed-MSIX capture",
+        "Height":  900,
+        "File":  "04-validation-dark.png"
+    }
+]

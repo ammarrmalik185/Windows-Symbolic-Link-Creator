@@ -1,7 +1,7 @@
 Windows Registry Editor Version 5.00
 
 [HKEY_CLASSES_ROOT\Directory\shell\HardLink Paste]
-@="Paste Hardlink"
+@="Paste symbolic link"
 "Icon"="{{BASE_DIRECTORY}}\\link.ico"
 
 [HKEY_CLASSES_ROOT\Directory\shell\HardLink Paste\command]
@@ -9,13 +9,13 @@ Windows Registry Editor Version 5.00
 
 [HKEY_CLASSES_ROOT\Directory\Background\shell\HardLink Paste]
 "Icon"="{{BASE_DIRECTORY}}\\link.ico"
-@="Paste Hardlink"
+@="Paste symbolic link"
 
 [HKEY_CLASSES_ROOT\Directory\Background\shell\HardLink Paste\command]
 @="wscript.exe  \"{{BASE_DIRECTORY}}\\RunHardLink - Paste.vbs\" \"%V\""
 
 [HKEY_CLASSES_ROOT\Directory\Background\shell\HardLink Creator]
-@="Create a HardLink here"
+@="Create symbolic link here"
 "Icon"="{{BASE_DIRECTORY}}\\link.ico"
 
 [HKEY_CLASSES_ROOT\Directory\Background\shell\HardLink Creator\command]
