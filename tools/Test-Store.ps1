@@ -28,7 +28,8 @@ try {
     Assert ($classes.Count -eq 2) 'Both native COM classes must be registered.'
     foreach ($class in $classes) { Assert ($class.GetAttribute('Path') -eq 'LinkStudio.ShellExtension.dll' -and $class.GetAttribute('ThreadingModel') -eq 'STA') 'Shell COM registration mismatch.' }
     $capabilities = @($manifest.Package.Capabilities.ChildNodes | ForEach-Object { $_.GetAttribute('Name') })
-    Assert ($capabilities -contains 'runFullTrust' -and $capabilities -contains 'allowElevation') 'Required capabilities missing.'
+    Assert ($capabilities -contains 'runFullTrust') 'runFullTrust capability missing.'
+    Assert ($capabilities -notcontains 'allowElevation') 'allowElevation was denied by Microsoft and must not be declared.'
 } finally { $zip.Dispose() }
 $testRoot = Join-Path $projectRoot ('artifacts/native-test-' + [guid]::NewGuid().ToString('N'))
 $source = Join-Path $testRoot "source & O'Brien.txt"

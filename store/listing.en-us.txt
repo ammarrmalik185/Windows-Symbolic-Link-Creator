@@ -15,7 +15,7 @@ Choose an original file or folder, select where the link should appear, and cust
 
 The interface follows your Windows light or dark app theme. Validation messages appear in a dedicated feedback area so you can correct a path or name without losing your inputs.
 
-Symbolic Link Creator works locally, with no account, ads, or analytics. Administrator access is requested when the app starts because Windows can require elevated permission to create symbolic links.
+Symbolic Link Creator works locally, with no account, ads, or analytics. Windows requires Developer Mode (Settings > System > For developers) to create symbolic links without administrator rights; the app explains this if it is turned off.
 
 A symbolic link points to the original item; keep the original in its location. This app creates symbolic links, not hard links.
 

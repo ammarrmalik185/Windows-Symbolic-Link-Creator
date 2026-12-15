@@ -51,7 +51,7 @@ namespace LinkStudio {
                 error = Marshal.GetLastWin32Error();
             }
             if (!created) {
-                if (error == 1314) throw new UnauthorizedAccessException("Windows requires administrator access or Developer Mode to create symbolic links.");
+                if (error == 1314) throw new UnauthorizedAccessException("Windows is not allowing this account to create symbolic links. Turn on Developer Mode in Settings > System > For developers, then try again.");
                 throw new Win32Exception(error, "Windows could not create the symbolic link. " + new Win32Exception(error).Message);
             }
             return link;

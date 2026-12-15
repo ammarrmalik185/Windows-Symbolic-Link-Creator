@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "chats": [
+    {
+      "id": "eb1d0db6-5591-4b82-a624-a99eca3d8b4c",
+      "provider": "Claude Code",
+      "title": "<div _ngcontent-ng-c2472133403=\"\" class=\"pre-wrap\">Your request to use",
+      "created": "2026-12-15T05:53:53.939087+00:00",
+      "git_sync": true,
+      "messages": [
+        {
+          "role": "user",
+          "text": "<div _ngcontent-ng-c2472133403=\"\" class=\"pre-wrap\">Your request to use allowElevation has been reviewed and was denied based on the information provided. You may want to remove the restricted capability and resubmit.<enter rc=\"\"><br><br>Alternatively, if you choose to request reconsideration with a new submission, please include new or expanded information in your business justification.<br>·&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Why your product requires this capability. (Not just how is the app currently using it, but why does the app work this way, and what other possibilities were explored.)<br>·&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;The specific app functionality that requires the restricted capability and why less privileged alternatives are not sufficient.<br>·&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;The measures in place to limit access and scope in accordance with least privilege principles.<br>·&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;The safeguards implemented to prevent misuse, unintended behavior, or potential user harm.<br>·&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;A valid support contact or a developer website URL.<br>·&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;A statement of assurance that the capability will be used only for the stated purposes and will only write to the specified paths.<br>Submissions that do not provide new or expanded information will likely result in the same outcome.<br></enter></div>",
+          "time": "2026-12-15T05:53:56.464994+00:00",
+          "options": {
+            "provider": "Claude Code",
+            "permission": "approve",
+            "model": "sonnet",
+            "effort": "medium"
+          }
+        },
+        {
+          "role": "assistant",
+          "text": "Microsoft denied `allowElevation`. I'd drop it rather than appeal, because the app already doesn't need it on most machines.\n\n**What the code shows**\n- `src/App.cs:47` calls `CreateSymbolicLink` with flag `2` (`SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE`) and retries without it. With Developer Mode on, links are created with no elevation.\n- Elevation only matters when Developer Mode is off. That is the error 1314 path at `App.cs:54`, which already tells the user what to do.\n- `src/app.manifest:4` forces `requireAdministrator` for every launch. The only gain is covering the Developer-Mode-off case.\n- That elevation sits badly with a Store app whose Explorer context-menu commands launch the app, and it's the weak point in your justification.\n\n**Option A: remove elevation (recommended)**\n1. Change the manifest to `asInvoker`.\n2. Remove `allowElevation` from `tools/Build-Store.ps1:83`, and drop it from the capability assertion in `tools/Test-Store.ps1:31`.\n3. When error 1314 occurs, show a clear message that points to **Settings → System → For developers → Developer Mode**.\n4. Rewrite `store/SUBMISSION.md`, and set `ElevationApprovalRequired` to false in the build report.\n5. Keep `runFullTrust`, which is the standard capability for a packaged Win32 app.\n\nThis resubmits quickly and should pass review. The cost is that users with Developer Mode off must enable it.\n\n**Option B: appeal**\nMicrosoft asks for new information, and your current justification (\"so users don't have to change developer settings\") is the reason they refused. A convincing appeal needs:\n- Why `asInvoker` plus Developer Mode isn't enough.\n- Why a one-time setting isn't an acceptable alternative.\n- A support contact.\n- A statement that elevation is used only for `CreateSymbolicLink`.\n\nI don't think those hold up, since the unprivileged path already works. I'd expect the same denial.\n\nDo you want me to implement Option A? I'd edit the manifest, build scripts, tests, error message and `SUBMISSION.md`. I'd rather not change the manifest and packaging without your say-so, because it changes how the app behaves for users.",
+          "provider": "Claude Code",
+          "time": "2026-12-15T05:54:17.802472+00:00"
+        },
+        {
+          "role": "user",
+          "text": "do option a",
+          "time": "2026-12-15T05:54:25.994870+00:00",
+          "options": {
+            "provider": "Claude Code",
+            "permission": "approve",
+            "model": "sonnet",
+            "effort": "medium"
+          }
+        },
+        {
+          "role": "assistant",
+          "text": "Option A is implemented, but I couldn't build or test it. This machine has no Windows SDK (MakeAppx), and the gitignored `packaging/StoreIdentity.local.json` isn't here. Run the build and tests on your dev machine before resubmitting.\n\n**What changed**\n- **`src/app.manifest`:** the execution level is now `asInvoker`, so the app no longer asks for administrator rights at launch.\n- **`tools/Build-Store.ps1`:** the package declares only `runFullTrust`. The build report now says `ElevationApprovalRequired=false`, and the pending-approval warning is gone.\n- **`tools/Test-Store.ps1`:** it now requires `runFullTrust` and fails if `allowElevation` is declared.\n- **`src/App.cs:54`:** error 1314 now reads \"Windows is not allowing this account to create symbolic links. Turn on Developer Mode in Settings > System > For developers, then try again.\"\n- **Store text and config:** I removed the administrator-startup wording from the listing text and JSON and the privacy policy. I dropped `ElevationApprovalConfirmed` from the identity JSONs. In `store/SUBMISSION.md` I replaced the elevation section and rewrote the UAC test steps, certification notes and status text.\n\n**What you need to know**\n- If you keep a local copy of `packaging/StoreIdentity.local.json`, the extra `ElevationApprovalConfirmed` field in it is now ignored and harmless.\n- Users with Developer Mode off can no longer create links. They see the guidance message and must enable it.\n- Nothing is committed.\n\n**Things I left alone**\n- The legacy PowerShell/VBS launchers and `ReadMe.md` still elevate. They sit outside the MSIX, so the Store package isn't affected.\n- `Test-Store.ps1` still has the elevated `-RequireLinkCreation` run, which now needs Developer Mode or an elevated shell.\n\n**To do on your side**\n1. Run `Build-Store.ps1 -Store`, then `Test-Store.ps1`.\n2. Resubmit the package without `allowElevation`. Update the Partner Center restricted-capability and certification notes to match.",
+          "provider": "Claude Code",
+          "time": "2026-12-15T05:55:19.156544+00:00",
+          "duration_seconds": 53
+        }
+      ]
+    }
+  ]
+}

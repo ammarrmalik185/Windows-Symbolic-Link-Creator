@@ -80,7 +80,7 @@ $manifest = @"
    </desktop4:FileExplorerContextMenus></desktop4:Extension>
   </Extensions>
  </Application></Applications>
- <Capabilities><rescap:Capability Name="runFullTrust"/><rescap:Capability Name="allowElevation"/></Capabilities>
+ <Capabilities><rescap:Capability Name="runFullTrust"/></Capabilities>
 </Package>
 "@
 foreach ($key in @('IdentityName','Publisher','PublisherDisplayName','DisplayName','Version')) { $manifest = $manifest.Replace('{{' + $key + '}}',[Security.SecurityElement]::Escape([string]$config.$key)) }
@@ -94,11 +94,10 @@ $listingAssets = Join-Path $output 'listing-assets'
 $null = New-Item -ItemType Directory -Path $listingAssets -Force
 Copy-Item -LiteralPath (Join-Path $stage 'Assets/StoreListingIcon.png') -Destination $listingAssets -Force
 $hash = (Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash
-@{ Package=$package; SHA256=$hash; Identity=$config.IdentityName; Publisher=$config.Publisher; Version=$config.Version; Signed=$false; StoreCandidate=[bool]$Store; ElevationApprovalRequired=$true; ElevationApprovalConfirmed=[bool]$config.ElevationApprovalConfirmed; Stage=$stage; ListingAssets=$listingAssets; ShellTests=(Join-Path $shellBuild 'ShellExtension.Tests.exe') } | ConvertTo-Json | Set-Content (Join-Path $output 'build-report.json') -Encoding UTF8
+@{ Package=$package; SHA256=$hash; Identity=$config.IdentityName; Publisher=$config.Publisher; Version=$config.Version; Signed=$false; StoreCandidate=[bool]$Store; ElevationApprovalRequired=$false;Stage=$stage; ListingAssets=$listingAssets; ShellTests=(Join-Path $shellBuild 'ShellExtension.Tests.exe') } | ConvertTo-Json | Set-Content (Join-Path $output 'build-report.json') -Encoding UTF8
 Write-Host "Built: $package"
 Write-Host "SHA256: $hash"
 Write-Host 'Unsigned package: Store signs accepted submissions. Local installation requires separate test signing and trust setup.'
 if (-not $Store) { Write-Warning 'Local preview identity. Do not submit this package to the Store.' }
 
-
-if ($Store -and -not $config.ElevationApprovalConfirmed) { Write-Warning 'Microsoft allowElevation approval is pending. This package is a submission candidate, not an approved release.' }
+if ($Store) { Write-Warning 'Unsigned submission candidate: installed-package certification is still pending.' }
