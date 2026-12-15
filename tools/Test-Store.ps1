@@ -1,7 +1,7 @@
 ﻿param([string]$BuildReport, [switch]$RequireLinkCreation)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
-if (-not $BuildReport) { $BuildReport = Join-Path $projectRoot 'artifacts/1.0.0.0/x64/build-report.json' }
+if (-not $BuildReport) { $BuildReport = Join-Path $projectRoot 'artifacts/1.1.0.0/x64/build-report.json' }
 $report = Get-Content -LiteralPath $BuildReport -Raw | ConvertFrom-Json
 function Assert([bool]$Condition,[string]$Message) { if (-not $Condition) { throw $Message } }
 function Assert-Rejected([scriptblock]$Action) { $failed=$false; try { & $Action | Out-Null } catch { $failed=$true }; Assert $failed 'Invalid operation was accepted.' }

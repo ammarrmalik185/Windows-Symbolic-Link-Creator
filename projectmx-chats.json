@@ -42,6 +42,57 @@
           "provider": "Claude Code",
           "time": "2026-12-15T05:55:19.156544+00:00",
           "duration_seconds": 53
+        },
+        {
+          "role": "user",
+          "text": "build the version for microsoft store now",
+          "time": "2026-12-15T16:46:55.939063+00:00",
+          "options": {
+            "provider": "Claude Code",
+            "permission": "approve",
+            "model": "sonnet",
+            "effort": "medium"
+          }
+        },
+        {
+          "role": "assistant",
+          "text": "The Microsoft Store package built and passed the package tests.\n\n**Package:** `artifacts\\1.0.0.0\\x64\\ParadoXSoftware.SymbolicLinkCreator_1.0.0.0_x64_StoreCandidate.msix`\n**SHA256:** `401446219B77680EDB7EB012969D5385F89F9300A2E27CD563C48E5B549307E1`\n\n- **Build:** `Build-Store.ps1 -Store` succeeded with your real Partner Center identity. The package declares only `runFullTrust`, with no `allowElevation`. The manifest is `asInvoker`.\n- **Tests:** `Test-Store.ps1` passed the two shell commands, native app, themes, lifecycle and payload integrity checks.\n- **One warning:** the actual symbolic-link creation check was blocked, because Developer Mode is off or the shell isn't elevated. Turn on Developer Mode, or run `Test-Store.ps1 -RequireLinkCreation` from an elevated shell, if you want that verified before you submit.\n- **Unsigned:** the package is unsigned. The Store signs it after you upload it in Partner Center. You can't install it locally without test signing.\n\nUpload the `.msix`, then update the restricted-capability and certification notes to match the removal of `allowElevation`.",
+          "provider": "Claude Code",
+          "time": "2026-12-15T16:47:17.219464+00:00"
+        },
+        {
+          "role": "user",
+          "text": "change the minor version by 1",
+          "time": "2026-12-15T16:51:48.914070+00:00",
+          "options": {
+            "provider": "Claude Code",
+            "permission": "approve",
+            "model": "sonnet",
+            "effort": "medium"
+          }
+        },
+        {
+          "role": "assistant",
+          "text": "I bumped the minor version from 1.0.0.0 to **1.1.0.0**. I didn't rebuild or commit anything.\n\n- **Version source:** `Version` is now `1.1.0.0` in `packaging/StoreIdentity.local.json` and `packaging/StoreIdentity.example.json`. The local file is gitignored, so it won't show in `git diff`. The build reads the version from it.\n- **Report paths:** the default `build-report.json` path in `tools/Test-Store.ps1` and `tools/Export-StoreScreenshots.ps1` now points to `artifacts/1.1.0.0/x64/`.\n- **Manifest left alone:** `src/app.manifest` still says `1.0.0.0`. `Build-Store.ps1` swaps that exact string for the configured version when it builds, so changing it would make the swap do nothing.\n\nRun `Build-Store.ps1 -Store` to build the new package. It will land in `artifacts/1.1.0.0/x64/`. The version example in `store/SUBMISSION.md` still says `1.0.0.0`. I left it because it is only documentation.",
+          "provider": "Claude Code",
+          "time": "2026-12-15T16:52:03.320832+00:00"
+        },
+        {
+          "role": "user",
+          "text": "build it",
+          "time": "2026-12-15T16:52:42.919007+00:00",
+          "options": {
+            "provider": "Claude Code",
+            "permission": "approve",
+            "model": "sonnet",
+            "effort": "medium"
+          }
+        },
+        {
+          "role": "assistant",
+          "text": "Version 1.1.0.0 of the Store package built, and the package tests passed.\n\n**Package:** `artifacts\\1.1.0.0\\x64\\ParadoXSoftware.SymbolicLinkCreator_1.1.0.0_x64_StoreCandidate.msix`\n**SHA256:** `62157BC48A22C373C69BB7BE3D913B58E31B788C04792C55E59794A06E3C0BD6`\n\n- **Tests:** `Test-Store.ps1` passed the two shell commands, native app loading, themes, lifecycle and payload integrity checks.\n- **Warning:** the check that actually creates a symbolic link was blocked by Windows privilege. To verify it before release, turn on Developer Mode or run `Test-Store.ps1 -RequireLinkCreation` from an elevated shell.\n- **Unsigned:** the package is unsigned, so the Store signs it after you upload it in Partner Center. You can't install it locally without test signing.\n- **Build output:** the log showed a `'vswhere.exe' is not recognized` message, but the build carried on and produced the package.\n\nThe package has no `allowElevation`, as before. Upload the `.msix` in Partner Center.",
+          "provider": "Claude Code",
+          "time": "2026-12-15T16:52:59.461690+00:00"
         }
       ]
     }

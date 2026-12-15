@@ -1,7 +1,7 @@
 ﻿param([string]$BuildReport)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
-if (-not $BuildReport) { $BuildReport = Join-Path $projectRoot 'artifacts/1.0.0.0/x64/build-report.json' }
+if (-not $BuildReport) { $BuildReport = Join-Path $projectRoot 'artifacts/1.1.0.0/x64/build-report.json' }
 $report = Get-Content -LiteralPath $BuildReport -Raw | ConvertFrom-Json
 if ((Get-FileHash -LiteralPath $report.Package -Algorithm SHA256).Hash -ne $report.SHA256) { throw 'Rebuild or restore the matching candidate before exporting images.' }
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Windows.Forms
