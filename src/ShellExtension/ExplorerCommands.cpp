@@ -117,9 +117,10 @@ public:
             if (FAILED(hr)) return hr;
             std::wstring arguments = L"--destination " + QuoteArgument(folder);
             if (paste) arguments += L" --clipboard";
+            // The packaged app is asInvoker and cannot be elevated, so launch it with the default verb.
+            // A "runas" launch of a packaged exe fails, and NO_UI would hide that failure from the user.
             SHELLEXECUTEINFOW launch = { sizeof(launch) };
-            launch.fMask = SEE_MASK_FLAG_NO_UI;
-            launch.lpVerb = L"runas";
+            launch.fMask = 0;
             launch.lpFile = executable.c_str();
             launch.lpParameters = arguments.c_str();
             launch.nShow = SW_SHOWNORMAL;
